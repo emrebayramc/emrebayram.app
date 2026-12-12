@@ -16,6 +16,8 @@ def page(path, title, desc, body):
 <title>{title}</title>
 <meta name="description" content="{desc}">
 <link rel="stylesheet" href="{css}">
+<link rel="icon" href="{home}assets/favicon.png">
+<link rel="apple-touch-icon" href="{home}assets/apple-touch-icon.png">
 </head>
 <body>
 <header><div class="wrap"><a class="logo" href="{home}">Emre Bayram</a>
@@ -36,7 +38,7 @@ page("", "Emre Bayram · Apps that help everyday people",
 <h1>Apps that help everyday people.</h1>
 <p class="lede">I'm Emre Bayram, an independent developer. I build simple, private tools that take small chores off people's plates, so there's more time for the people they live with.</p>
 <h2>Apps</h2>
-<a class="card" href="pero/"><span class="mark">P</span><span><b>Pero</b><span class="pill">Coming soon</span>
+<a class="card" href="pero/"><img class="mark" src="assets/pero-mark.svg" alt="Pero logo"><span><b>Pero</b><span class="pill">Coming soon</span>
 <p>A family organizer with a voice assistant. Shared calendar, lists, meals and chat for the whole household. Just say “Hey Pero”.</p></span></a>
 <h2>Contact</h2>
 <p>Questions, ideas or partnerships: <a href="mailto:hello@emrebayram.app">hello@emrebayram.app</a></p>
@@ -44,6 +46,7 @@ page("", "Emre Bayram · Apps that help everyday people",
 
 page("pero", "Pero · Family organizer with a voice assistant",
  "Pero keeps your family's calendar, lists, meals and chat in one place, with a voice assistant you can talk to.", """
+<img src="../assets/pero-mark.svg" alt="" width="84" height="84" style="display:block;margin-bottom:1rem">
 <h1>Pero</h1>
 <p class="lede">One place for your family's plans, lists and meals, with an assistant you can just talk to. Say “Hey Pero, add milk to the shopping list” and it's done.</p>
 <p><span class="pill">Coming soon to the App Store and Google Play</span></p>
