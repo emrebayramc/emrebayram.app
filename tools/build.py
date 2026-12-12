@@ -4,10 +4,12 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 UPDATED = "December 13, 2026"
 DELETE_URL = "https://api.emrebayram.app/account/delete"
 
-def page(path, title, desc, body):
+def page(path, title, desc, body, og_image=None):
     depth = len(path.split("/")) if path else 0
     css = "../" * depth + "styles.css"
     home = "../" * depth or "./"
+    url = f"https://emrebayram.app/{path + '/' if path else ''}"
+    og = f'<meta property="og:image" content="https://emrebayram.app/assets/{og_image}">\n<meta name="twitter:card" content="summary_large_image">' if og_image else ''
     html = f"""<!doctype html>
 <html lang="en">
 <head>
@@ -15,17 +17,28 @@ def page(path, title, desc, body):
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{title}</title>
 <meta name="description" content="{desc}">
+<link rel="canonical" href="{url}">
+<meta property="og:title" content="{title}">
+<meta property="og:description" content="{desc}">
+<meta property="og:url" content="{url}">
+<meta property="og:type" content="website">
+{og}
 <link rel="stylesheet" href="{css}">
 <link rel="icon" href="{home}assets/favicon.png">
 <link rel="apple-touch-icon" href="{home}assets/apple-touch-icon.png">
 </head>
 <body>
 <header><div class="wrap"><a class="logo" href="{home}">Emre Bayram</a>
-<nav><a href="{home}#apps">Apps</a><a href="{home}#about">About</a><a href="{home}support/">Support</a></nav></div></header>
+<nav><a href="{home}lora/">Lora</a><a href="{home}#about">About</a><a href="{home}support/">Support</a></nav></div></header>
 <main><div class="wrap">
 {body.strip()}
 </div></main>
-<footer><div class="wrap"><a href="{home}support/">Support</a><a href="{home}lora/privacy/">Lora privacy</a><a href="{home}lora/terms/">Lora terms</a><a href="mailto:hello@emrebayram.app">hello@emrebayram.app</a><br>© 2026 Emre Bayram</div></footer>
+<footer><div class="wrap">
+<p><b>Emre Bayram</b>, independent software developer · Ankara, Türkiye<br>
+<a href="mailto:hello@emrebayram.app">hello@emrebayram.app</a> <a href="https://www.linkedin.com/in/emre-bayram-4a169932/">LinkedIn</a></p>
+<p><a href="{home}support/">Support</a> <a href="{home}lora/privacy/">Lora privacy</a> <a href="{home}lora/terms/">Lora terms</a></p>
+<p class="small">© 2026 Emre Bayram</p>
+</div></footer>
 </body>
 </html>
 """
@@ -33,42 +46,78 @@ def page(path, title, desc, body):
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(html)
 
-page("", "Emre Bayram · Apps that help everyday people",
- "Independent developer building simple, helpful apps for everyday life.", """
-<h1>Apps that help everyday people.</h1>
-<p class="lede">I'm Emre Bayram, an independent developer. I build simple, private tools that take small chores off people's plates, so there's more time for the people they live with.</p>
-<h2 id="apps">Apps</h2>
-<a class="card" href="lora/"><img class="mark" src="assets/lora-mark.svg" alt="Lora logo"><span><b>Lora</b><span class="pill">Coming soon</span>
-<p>A family organizer with a voice assistant. Shared calendar, lists, meals and chat for the whole household. Just say “Hey Lora”.</p></span></a>
+def shots(prefix):
+    items = [("today", "Today: the day's plans, open to-dos and tonight's dinner"),
+             ("calendar", "Calendar with everyone's activities"),
+             ("lists", "A shared grocery list"),
+             ("meals", "The week's meals")]
+    figs = "".join(f'<figure><img src="{prefix}assets/screens/{n}.webp" width="300" height="640" loading="lazy" alt="{a}"><figcaption>{a.split(":")[0].split(" with")[0]}</figcaption></figure>' for n, a in items)
+    return f'<div class="shots">{figs}</div>'
+
+page("", "Emre Bayram · Small apps for everyday life",
+ "Emre Bayram is an independent developer in Ankara, Türkiye. He builds Lora, a family organizer you can talk to.", f"""
+<p class="kicker">Independent developer · Ankara, Türkiye</p>
+<h1>I make small apps for the everyday stuff: school runs, groceries, what's for dinner.</h1>
+<p class="lede">I'm Emre Bayram. After 20 years of building software for other companies, I'm building my own apps, starting with one for my family.</p>
+
+<section class="feature">
+<div class="feature-text">
+<h2><img src="assets/lora-mark.svg" alt="" width="40" height="40"> Lora</h2>
+<p>Lora is a family organizer you can talk to. It keeps the family calendar, grocery list, meal plan and chat in one place. Say “Hey Lora, add swimming for Deniz every Saturday at 1:40” and Lora shows you the event before it saves it.</p>
+<p class="status"><b>Status, December 2026:</b> in private testing on Android and iPhone. Google Play and App Store release to follow.</p>
+<p><a href="lora/">More about Lora →</a></p>
+</div>
+<img class="feature-shot" src="assets/screens/today.webp" width="300" height="640" alt="Lora's Today screen with the day's plans, open to-dos and tonight's dinner">
+</section>
+
 <h2 id="about">About</h2>
-<p>I've been building software for over 20 years, from defense systems to big tech to AI startups. I'm the CTO and AI architect at AppNava, where I moved the company's processes and product to agentic AI. Before that I was a tech lead at Facebook in London, working on Ads and Audience Network, and Head of Engineering Europe at Trust Lab. I also spent several years as a Distinguished Engineer as part of Toptal Network, helping startups as a staff engineer, tech lead and CTO.</p>
-<p>My own apps are where I put that experience to work for everyday people: simple tools, built carefully, that respect your privacy.</p>
-<p><a href="https://www.linkedin.com/in/emre-bayram-4a169932/">LinkedIn</a></p>
+<p>I've written software since 2004. I started on defense systems at Aselsan and Havelsan, where I led a team of ten on mission-planning software. From 2017 to 2020 I was a tech lead at Facebook in London, working on Ads and Audience Network. Then I spent several years as a Distinguished Engineer as part of Toptal Network, helping startups as a staff engineer, tech lead and CTO, and was Head of Engineering Europe at Trust Lab. Today I'm CTO and AI architect at AppNava.</p>
+<p>I build Lora myself: I design it, write the code, run the servers and answer the support email.</p>
+<p>How I build:</p>
+<ul class="plain">
+<li>No ads, and no selling data.</li>
+<li>The assistant asks before it changes anything.</li>
+<li>If a feature isn't ready, it doesn't ship.</li>
+</ul>
+
 <h2>Contact</h2>
-<p>Questions, ideas or partnerships: <a href="mailto:hello@emrebayram.app">hello@emrebayram.app</a></p>
+<p>Write to <a href="mailto:hello@emrebayram.app">hello@emrebayram.app</a>. I read every email.</p>
 """)
 
-page("lora", "Lora · Family organizer with a voice assistant",
- "Lora keeps your family's calendar, lists, meals and chat in one place, with a voice assistant you can talk to.", """
-<img src="../assets/lora-mark.svg" alt="" width="84" height="84" style="display:block;margin-bottom:1rem">
-<h1>Lora</h1>
-<p class="lede">One place for your family's plans, lists and meals, with an assistant you can just talk to. Say “Hey Lora, add milk to the shopping list” and it's done.</p>
-<p><span class="pill">Coming soon to the App Store and Google Play</span></p>
-<h2>What Lora does</h2>
-<ul class="features">
-<li><b>Shared family calendar</b>Plans and recurring activities for everyone, with optional two-way Google Calendar sync.</li>
-<li><b>Shopping and task lists</b>Assign items to family members and see what's done.</li>
-<li><b>Voice assistant</b>“Hey Lora” adds events, list items and messages. Lora always asks before it saves anything.</li>
-<li><b>Meals and recipes</b>Hundreds of recipes, dinner ideas that fit your time, and ingredients straight to your list.</li>
-<li><b>Family chat</b>Messages, photos and files for your household only, with the assistant on hand when you ask it.</li>
-<li><b>Expenses and notes</b>Keep track of shared costs and household notes.</li>
-<li><b>Eight languages</b>English, Turkish, Spanish, French, German, Russian, Chinese and Japanese.</li>
+page("lora", "Lora · Family organizer you can talk to",
+ "Lora keeps your family's calendar, lists, meals and chat in one place, with a voice assistant that asks before it saves.", f"""
+<p class="kicker"><img src="../assets/lora-mark.svg" alt="" width="28" height="28"> Lora · by Emre Bayram</p>
+<h1>The family calendar, grocery list and dinner plan, in one app you can talk to.</h1>
+<p class="lede">Say “Hey Lora, put milk and eggs on the list” while you're cooking. Lora shows you what it understood and only saves when you say yes.</p>
+<p class="status"><b>Status, December 2026:</b> in private testing. Coming to Google Play and the App Store.</p>
+{shots("../")}
+
+<h2>What's in it</h2>
+<dl class="specs">
+<dt>Calendar</dt><dd>Everyone's activities in one calendar, including weekly classes and practice. Two-way sync with Google Calendar if you want it.</dd>
+<dt>Lists</dt><dd>Shared grocery lists and to-dos. Assign an item to someone and see when it's done.</dd>
+<dt>Meals</dt><dd>Plan the week's breakfasts, lunches and dinners. 963 recipes to start from, and ingredients go to the grocery list in one tap.</dd>
+<dt>Chat</dt><dd>A private chat for the family, with photos and files. Mention @Lora to ask a question.</dd>
+<dt>Kids</dt><dd>Add profiles for children who don't have a phone, so their activities have an owner.</dd>
+<dt>Languages</dt><dd>English, Türkçe, Deutsch, Español, Français, Русский, 中文 and 日本語.</dd>
+</dl>
+
+<h2>The voice assistant</h2>
+<p>Turn on voice activation and Lora listens for “Hey Lora” while the app is open. The wake phrase is detected on your phone. Only what you say after it is sent to the server, turned into text and used to draft the change. Lora reads the draft back, and you can say yes, say no, or correct it (“no, it starts at 1:30”).</p>
+<p>It doesn't listen when the app is closed. I'd rather be clear about that than promise something it can't do yet.</p>
+
+<h2>Your family's data</h2>
+<ul class="plain">
+<li>Only members of your family can see what you add.</li>
+<li>No ads. Your data isn't sold or used to train AI models.</li>
+<li>Hosted on Microsoft Azure in the United States, with encrypted backups.</li>
+<li>Delete your account any time, in the app or <a href="{DELETE_URL}">on the web</a>.</li>
 </ul>
-<h2>Private by design</h2>
-<p>Your family's data is shared only with members of your family. Lora doesn't show ads or sell data, and the assistant only listens while the app is open. It waits for “Hey Lora” on your device and only sends what you say after it. Read the <a href="privacy/">privacy policy</a>.</p>
+<p>The details are in the <a href="privacy/">privacy policy</a>.</p>
+
 <h2>Help</h2>
 <p>See <a href="../support/">support</a> or write to <a href="mailto:support@emrebayram.app">support@emrebayram.app</a>.</p>
-""")
+""", og_image="og-lora.png")
 
 page("support", "Support · Emre Bayram",
  "Help and contact for apps by Emre Bayram.", f"""
