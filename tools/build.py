@@ -2,7 +2,7 @@
 import pathlib
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 UPDATED = "December 12, 2026"
-DELETE_URL = "https://fridgenote-0bb608f4-staging.eastus.cloudapp.azure.com/account/delete"
+DELETE_URL = "https://api.emrebayram.app/account/delete"
 
 def page(path, title, desc, body):
     depth = len(path.split("/")) if path else 0
