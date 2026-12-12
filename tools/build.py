@@ -1,7 +1,7 @@
 """Builds the static pages from the bodies below. Run: python3 tools/build.py"""
 import pathlib
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-UPDATED = "December 12, 2026"
+UPDATED = "December 13, 2026"
 DELETE_URL = "https://api.emrebayram.app/account/delete"
 
 def page(path, title, desc, body):
@@ -99,7 +99,7 @@ page("lora/privacy", "Lora privacy policy",
 
 <h2>Information Lora collects</h2>
 <ul>
-<li><b>Account information:</b> your name, email address and password (stored only as a secure hash). If you use Google sign-in, Google shares your name and verified email address.</li>
+<li><b>Account information:</b> your name, email address and password (stored only as a secure hash). If you use Google sign-in, Google shares your name and verified email address. If you use Sign in with Apple, Apple shares the name you choose and your email address, or a private relay address if you hide your email.</li>
 <li><b>Family content:</b> what you and your family add, such as calendar events, lists, tasks, expenses, notes, chat messages, profile photos and attachments.</li>
 <li><b>Voice requests:</b> after you say the wake phrase, your spoken request is converted to text, on your device where possible or on the Lora server. Audio is used only to understand the request and is not added to chat or kept as a recording.</li>
 <li><b>Approximate city:</b> if you choose it for local events or weather, Lora sends only the city name, never your exact location.</li>
@@ -123,6 +123,7 @@ page("lora/privacy", "Lora privacy policy",
 <ul>
 <li><b>Microsoft Azure:</b> hosting, storage and backups, AI processing (Azure OpenAI), speech services, and email delivery. Data is stored in Azure data centers in the United States.</li>
 <li><b>Apple, Google and Expo:</b> delivering push notifications.</li>
+<li><b>Apple:</b> Sign in with Apple, only if you use it.</li>
 <li><b>Google:</b> sign-in and Google Calendar sync, only if you use them.</li>
 <li><b>Open-Meteo and Ticketmaster:</b> weather and local events, using only a city name.</li>
 </ul>
