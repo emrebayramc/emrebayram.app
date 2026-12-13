@@ -32,3 +32,15 @@ footer p{margin:.4rem 0}footer a{color:var(--muted);margin-right:.9rem}footer a:
 .small{font-size:.85rem}
 @media (max-width:640px){.feature{grid-template-columns:1fr;padding:1.3rem}.feature-shot{width:11rem}dl.specs{grid-template-columns:1fr;gap:.2rem}dl.specs dd{margin-bottom:.7rem}nav a{margin-left:.8rem}}
 @media (min-width:720px){.shots{margin:2rem 0 0;padding:0 0 .4rem;overflow:visible}.shots figure{width:calc((100% - 3rem)/4)}}
+.bio{display:grid;grid-template-columns:8.5rem 1fr;gap:1.4rem;align-items:start}
+.bio img{width:8.5rem;height:8.5rem;border-radius:50%;object-fit:cover;margin-top:.35rem}
+.bio p{margin-top:0}
+.plans{display:grid;grid-template-columns:1fr 1.25fr;gap:1rem;margin:1.2rem 0}
+.plan{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:1.2rem 1.3rem}
+.plan.main{border:2px solid var(--brand)}
+.plan h3{margin:0;font-size:1rem}
+.price{font:600 1.8rem/1.2 ui-serif,"New York","Iowan Old Style",Georgia,serif;margin:.3rem 0 .1rem}
+.price span{font:400 1rem -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;color:var(--muted)}
+.alt{margin:0 0 .4rem;color:var(--muted);font-size:.92rem}
+.plan ul{margin:.6rem 0 0;font-size:.95rem}
+@media (max-width:640px){.bio{grid-template-columns:1fr}.bio img{width:7rem;height:7rem}.plans{grid-template-columns:1fr}}

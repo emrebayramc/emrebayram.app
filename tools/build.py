@@ -71,7 +71,7 @@ page("", "Emre Bayram · Small apps for everyday life",
 </section>
 
 <h2 id="about">About</h2>
-<p>I've written software since 2004. I started on defense systems at Aselsan and Havelsan, where I led a team of ten on mission-planning software. From 2017 to 2020 I was a tech lead at Facebook in London, working on Ads and Audience Network. Then I spent several years as a Distinguished Engineer as part of Toptal Network, helping startups as a staff engineer, tech lead and CTO, and was Head of Engineering Europe at Trust Lab. Today I'm CTO and AI architect at AppNava.</p>
+<div class="bio"><img src="assets/emre.webp" width="160" height="160" alt="Emre Bayram"><p>I've written software since 2004. I started on defense systems at Aselsan and Havelsan, where I led a team of ten on mission-planning software. From 2017 to 2020 I was a tech lead at Facebook in London, working on Ads and Audience Network. Then I spent several years as a Distinguished Engineer as part of Toptal Network, helping startups as a staff engineer, tech lead and CTO, and was Head of Engineering Europe at Trust Lab. Today I'm CTO and AI architect at AppNava.</p></div>
 <p>I build Lora myself: I design it, write the code, run the servers and answer the support email.</p>
 <p>How I build:</p>
 <ul class="plain">
@@ -101,6 +101,16 @@ page("lora", "Lora · Family organizer you can talk to",
 <dt>Kids</dt><dd>Add profiles for children who don't have a phone, so their activities have an owner.</dd>
 <dt>Languages</dt><dd>English, Türkçe, Deutsch, Español, Français, Русский, 中文 and 日本語.</dd>
 </dl>
+
+<h2 id="pricing">Pricing</h2>
+<p>Lora is free while it's in testing. These are the plans for launch:</p>
+<div class="plans">
+<div class="plan"><h3>Free</h3><p class="price">$0</p>
+<ul class="plain"><li>Shared calendar, lists, meals and chat</li><li>Up to 30 family members, including kids' profiles</li><li>Google Calendar sync</li><li>10 Lora requests a month, to try the assistant</li></ul></div>
+<div class="plan main"><h3>Lora Family</h3><p class="price">$4.99<span>/month</span></p><p class="alt">or $39.99 a year (save 33%)</p>
+<ul class="plain"><li>Everything in Free</li><li>“Hey Lora” voice activation</li><li>Up to 50 Lora requests a day for the whole family</li><li>Ask @Lora in the family chat</li></ul></div>
+</div>
+<p class="meta">One subscription covers the whole family. Prices are in US dollars; the App Store and Google Play show the price in your currency. Try Lora Family free for 14 days and cancel any time in your store account.</p>
 
 <h2>The voice assistant</h2>
 <p>Turn on voice activation and Lora listens for “Hey Lora” while the app is open. The wake phrase is detected on your phone. Only what you say after it is sent to the server, turned into text and used to draft the change. Lora reads the draft back, and you can say yes, say no, or correct it (“no, it starts at 1:30”).</p>
@@ -211,6 +221,8 @@ page("lora/terms", "Lora terms of use",
 <p>Keep your sign-in details safe and give accurate information. You are responsible for activity on your account. A parent or guardian is responsible for any child profiles they create.</p>
 <h2>Your content</h2>
 <p>You keep ownership of what you add to Lora. You give me permission to store, process and display it only as needed to run Lora for you and your family. Don't add content that is illegal, harmful, or violates others' rights.</p>
+<h2>Subscriptions</h2>
+<p>Lora has a free plan and a paid plan, Lora Family. Lora Family is billed through the App Store or Google Play, renews automatically at the end of each period, and can be cancelled any time in your store account settings. Cancelling stops the next renewal; you keep Lora Family until the end of the period you paid for. Refunds are handled by Apple or Google under their policies. If prices change, you'll be told in advance and can cancel before the new price applies. One subscription covers every member of the family.</p>
 <h2>The assistant</h2>
 <p>The assistant uses AI and can make mistakes. Check its suggestions, such as recipes, times or calendar changes, before relying on them. Lora asks you to confirm before it saves changes. Don't rely on Lora for emergencies or for medical, legal or financial decisions.</p>
 <h2>Fair use</h2>
