@@ -29,7 +29,7 @@ def page(path, title, desc, body, og_image=None):
 </head>
 <body>
 <header><div class="wrap"><a class="logo" href="{home}">Emre Bayram</a>
-<nav><a href="{home}lora/">Lora</a><a href="{home}#about">About</a><a href="{home}support/">Support</a></nav></div></header>
+<nav><a href="{home}lora/">Lora</a><a href="{home}tars/">TARS</a><a href="{home}#about">About</a><a href="{home}support/">Support</a></nav></div></header>
 <main><div class="wrap">
 {body.strip()}
 </div></main>
@@ -55,7 +55,7 @@ def shots(prefix):
     return f'<div class="shots">{figs}</div>'
 
 page("", "Emre Bayram · Small apps for everyday life",
- "Emre Bayram is an independent developer in Ankara, Türkiye. He builds Lora, a family organizer you can talk to.", f"""
+ "Emre Bayram is an independent developer in Ankara, Türkiye. He builds Lora, a family organizer you can talk to, and TARS, an open-source coding agent.", f"""
 <p class="kicker">Independent developer · Ankara, Türkiye</p>
 <h1>I make small apps for the everyday stuff: school runs, groceries, what's for dinner.</h1>
 <p class="lede">I'm Emre Bayram. After 20 years of building software for other companies, I'm building my own apps, starting with one for my family.</p>
@@ -68,6 +68,15 @@ page("", "Emre Bayram · Small apps for everyday life",
 <p><a href="lora/">More about Lora →</a></p>
 </div>
 <img class="feature-shot" src="assets/screens/today.webp" width="300" height="640" alt="Lora's Today screen with the day's plans, open to-dos and tonight's dinner">
+</section>
+
+<section class="feature solo">
+<div class="feature-text">
+<h2><img class="mark" src="assets/tars-mark.webp" alt="" width="40" height="40"> TARS</h2>
+<p>TARS is an open-source coding agent. Give it a task in your project and it reads the code, edits files, runs commands and opens pull requests. You can use it from a desktop app, a terminal or Slack, with the AI model you choose. It comes with skills for jobs like reviewing a pull request or resolving a merge conflict, and you can write your own.</p>
+<p class="status"><b>Status, December 2026:</b> experimental, with releases for macOS, Windows and Linux. Free, under the MIT license.</p>
+<p class="links"><a href="tars/">More about TARS →</a> <a href="https://github.com/emrebayramc/tars">TARS on GitHub →</a></p>
+</div>
 </section>
 
 <h2 id="about">About</h2>
@@ -128,6 +137,89 @@ page("lora", "Lora · Family organizer you can talk to",
 <h2>Help</h2>
 <p>See <a href="../support/">support</a> or write to <a href="mailto:support@emrebayram.app">support@emrebayram.app</a>.</p>
 """, og_image="og-lora.png")
+
+GH = "https://github.com/emrebayramc/tars"
+SKILLS = [
+ ("Code and pull requests", [
+  ("github_pr_creation", "Open a GitHub pull request."),
+  ("pr_review", "Review a pull request for defects, without changing it."),
+  ("pr_review_fix", "Fix review comments, then push to the same pull request."),
+  ("merge_conflict_resolution", "Resolve git merge conflicts."),
+  ("large_file_refactoring", "Split an oversized file into modules."),
+  ("reference_implementation_reuse", "Adapt code that already works before writing a second version."),
+  ("test_speed", "Speed up or trim a slow test suite."),
+  ("mobile_app_validation", "Check a mobile app's screens on a real device or emulator."),
+ ]),
+ ("Finding out what happened", [
+  ("evidence_driven_investigation", "Trace a failure using logs and data from the running system, not code alone."),
+  ("structured_artifact_inspection", "Pull answers out of large JSON and data files without reading all of it."),
+  ("external_tool_access", "Get data from other services through an API, MCP, a command-line tool or a browser."),
+  ("slack_read", "Search Slack and read threads."),
+  ("tars_session_debug", "Work out what TARS itself did in an earlier session."),
+ ]),
+ ("Documents and media", [
+  ("document_delivery", "Write a document or decision table, with the evidence kept separate."),
+  ("brand_marketing", "Plan and make logos, brand kits and ads."),
+  ("image_generation", "Generate and adapt images."),
+  ("video_production", "Make short videos from screenshots, recordings and narration."),
+ ]),
+ ("Longer and parallel work", [
+  ("objective_workflow", "Keep track of the goal and its steps on complex tasks."),
+  ("isolated_coding_worktrees", "Give each parallel coding agent its own branch and folder."),
+  ("subagent_profile_configuration", "Set up reusable helper agents for work you delegate often."),
+  ("workspace_artifact_lifecycle", "Reuse generated files between turns and clean up temporary ones."),
+ ]),
+ ("Teaching TARS", [
+  ("skill_writing", "Write or repair a skill."),
+  ("skill_improvement_review", "Turn a correction you made into a skill for the project."),
+ ]),
+]
+
+def skills():
+    return "\n".join(f'<h3>{group}</h3>\n<ul class="skills">\n' + "\n".join(
+        f'<li><a href="{GH}/blob/main/src/tars/skills/{n}.md"><code>{n}</code></a><span>{d}</span></li>' for n, d in items) + "\n</ul>"
+        for group, items in SKILLS)
+
+page("tars", "TARS · Open-source coding agent",
+ "TARS is an open-source coding agent for the desktop, terminal and Slack. It works with the AI model you choose and learns your workflows through skills.", f"""
+<p class="kicker"><img class="mark" src="../assets/tars-mark.webp" alt="" width="28" height="28"> TARS · by Emre Bayram</p>
+<h1>An open-source coding agent that works in your own project.</h1>
+<p class="lede">Give TARS a task and it reads the code, edits files, runs commands and opens pull requests. You choose the AI model, and you can teach it how your team works.</p>
+<p class="status"><b>Status, December 2026:</b> experimental and maintained on a best-effort basis. Expect rough edges and breaking changes.</p>
+<p class="actions"><a class="button" href="{GH}">View on GitHub</a> <a href="{GH}/releases/latest">Download the desktop app</a></p>
+
+<h2>What it does</h2>
+<dl class="specs">
+<dt>Code</dt><dd>Searches and edits files, runs shell commands, and works with git and GitHub pull requests.</dd>
+<dt>Where</dt><dd>A desktop app for macOS (Apple Silicon), Windows and Linux, a terminal client, and a Slack bot.</dd>
+<dt>Models</dt><dd>OpenAI and compatible services, Azure OpenAI and QwenCloud. Anthropic and local models, through Ollama, LM Studio or vLLM, are experimental. You bring your own API key.</dd>
+<dt>Modes</dt><dd>Let TARS decide, have it do the work, or keep it to planning or investigating, where it is told not to edit anything.</dd>
+<dt>Tools</dt><dd>Connects to other services through MCP servers. Web search is optional.</dd>
+<dt>Telemetry</dt><dd>Off, unless you turn it on.</dd>
+</dl>
+
+<h2 id="skills">Skills</h2>
+<p>A skill is a short text file with instructions for one kind of job. TARS sees a one-line description of each skill and opens the full instructions only when a task calls for them. These are built in:</p>
+{skills()}
+
+<h2>Write your own</h2>
+<p>Put a Markdown file in <code>.tars/skills/</code> in your project, or in <code>~/.tars/skills/</code> to use it in every project. For example, <code>.tars/skills/release_notes.md</code>:</p>
+<pre><code>---
+name: release_notes
+description: Write release notes for a new version of this app.
+---
+
+# Release notes
+
+1. List the pull requests merged since the last tag.
+2. Group them into New, Fixed and Changed.
+3. Write one plain sentence for each. Leave out internal work.</code></pre>
+<p>You can also ask TARS to write the skill for you.</p>
+
+<h2>Get TARS</h2>
+<p>The <a href="{GH}/releases/latest">desktop app</a> includes everything except git. On first start it asks for a model provider, your key and a project folder. To run TARS from source or in a terminal, follow the <a href="{GH}#quick-start-from-source">quick start</a>.</p>
+<p>The code is on <a href="{GH}">GitHub</a> under the MIT license. Report bugs and ask for features in <a href="{GH}/issues">issues</a>.</p>
+""")
 
 page("support", "Support · Emre Bayram",
  "Help and contact for apps by Emre Bayram.", f"""

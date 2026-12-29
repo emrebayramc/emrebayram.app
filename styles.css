@@ -44,3 +44,17 @@ footer p{margin:.4rem 0}footer a{color:var(--muted);margin-right:.9rem}footer a:
 .alt{margin:0 0 .4rem;color:var(--muted);font-size:.92rem}
 .plan ul{margin:.6rem 0 0;font-size:.95rem}
 @media (max-width:640px){.bio{grid-template-columns:1fr}.bio img{width:7rem;height:7rem}.plans{grid-template-columns:1fr}}
+
+.feature.solo{grid-template-columns:1fr;margin-top:1.5rem}
+.mark{border-radius:22%}
+.actions{display:flex;flex-wrap:wrap;align-items:center;gap:.8rem 1.3rem;margin:1.6rem 0 0}
+.button{background:var(--brand);color:#fff;text-decoration:none;font-weight:600;padding:.6rem 1.1rem;border-radius:6px}.button:hover{background:var(--ink);color:#fff}
+code{font:.88em/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+pre{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:1rem 1.2rem;overflow-x:auto}
+.skills{list-style:none;padding:0;margin:.3rem 0 0}
+.skills li{display:grid;grid-template-columns:17.5rem 1fr;gap:.2rem 1.2rem;padding:.5rem 0;border-top:1px solid var(--line)}
+.skills span{color:#3a4540}
+@media (max-width:640px){.skills li{grid-template-columns:1fr}}
+.logo{white-space:nowrap}
+.links{display:flex;flex-wrap:wrap;gap:.2rem 1.3rem}
+@media (max-width:640px){header .wrap{flex-wrap:wrap;gap:.7rem 1rem}nav a:first-child{margin-left:0}}

@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TARS · Open-source coding agent</title>
+<meta name="description" content="TARS is an open-source coding agent for the desktop, terminal and Slack. It works with the AI model you choose and learns your workflows through skills.">
+<link rel="canonical" href="https://emrebayram.app/tars/">
+<meta property="og:title" content="TARS · Open-source coding agent">
+<meta property="og:description" content="TARS is an open-source coding agent for the desktop, terminal and Slack. It works with the AI model you choose and learns your workflows through skills.">
+<meta property="og:url" content="https://emrebayram.app/tars/">
+<meta property="og:type" content="website">
+
+<link rel="stylesheet" href="../styles.css">
+<link rel="icon" href="../assets/favicon.png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+</head>
+<body>
+<header><div class="wrap"><a class="logo" href="../">Emre Bayram</a>
+<nav><a href="../lora/">Lora</a><a href="../tars/">TARS</a><a href="../#about">About</a><a href="../support/">Support</a></nav></div></header>
+<main><div class="wrap">
+<p class="kicker"><img class="mark" src="../assets/tars-mark.webp" alt="" width="28" height="28"> TARS · by Emre Bayram</p>
+<h1>An open-source coding agent that works in your own project.</h1>
+<p class="lede">Give TARS a task and it reads the code, edits files, runs commands and opens pull requests. You choose the AI model, and you can teach it how your team works.</p>
+<p class="status"><b>Status, December 2026:</b> experimental and maintained on a best-effort basis. Expect rough edges and breaking changes.</p>
+<p class="actions"><a class="button" href="https://github.com/emrebayramc/tars">View on GitHub</a> <a href="https://github.com/emrebayramc/tars/releases/latest">Download the desktop app</a></p>
+
+<h2>What it does</h2>
+<dl class="specs">
+<dt>Code</dt><dd>Searches and edits files, runs shell commands, and works with git and GitHub pull requests.</dd>
+<dt>Where</dt><dd>A desktop app for macOS (Apple Silicon), Windows and Linux, a terminal client, and a Slack bot.</dd>
+<dt>Models</dt><dd>OpenAI and compatible services, Azure OpenAI and QwenCloud. Anthropic and local models, through Ollama, LM Studio or vLLM, are experimental. You bring your own API key.</dd>
+<dt>Modes</dt><dd>Let TARS decide, have it do the work, or keep it to planning or investigating, where it is told not to edit anything.</dd>
+<dt>Tools</dt><dd>Connects to other services through MCP servers. Web search is optional.</dd>
+<dt>Telemetry</dt><dd>Off, unless you turn it on.</dd>
+</dl>
+
+<h2 id="skills">Skills</h2>
+<p>A skill is a short text file with instructions for one kind of job. TARS sees a one-line description of each skill and opens the full instructions only when a task calls for them. These are built in:</p>
+<h3>Code and pull requests</h3>
+<ul class="skills">
+<li><a href="https://github.com/emrebayramc/tars/blob/main/src/tars/skills/github_pr_creation.md"><code>github_pr_creation</code></a><span>Open a GitHub pull request.</span></li>
+<li><a href="https://github.com/emrebayramc/tars/blob/main/src/tars/skills/pr_review.md"><code>pr_review</code></a><span>Review a pull request for defects, without changing it.</span></li>
+<li><a href="https://github.com/emrebayramc/tars/blob/main/src/tars/skills/pr_review_fix.md"><code>pr_review_fix</code></a><span>Fix review comments, then push to the same pull request.</span></li>
+<li><a href="https://github.com/emrebayramc/tars/blob/main/src/tars/skills/merge_conflict_resolution.md"><code>merge_conflict_resolution</code></a><span>Resolve git merge conflicts.</span></li>
+<li><a href="https://github.com/emrebayramc/tars/blob/main/src/tars/skills/large_file_refactoring.md"><code>large_file_refactoring</code></a><span>Split an oversized file into modules.</span></li>
+<li><a href="https://github.com/emrebayramc/tars/blob/main/src/tars/skills/reference_implementation_reuse.md"><code>reference_implementation_reuse</code></a><span>Adapt code that already works before writing a second version.</span></li>
+<li><a href="https://github.com/emrebayramc/tars/blob/main/src/tars/skills/test_speed.md"><code>test_speed</code></a><span>Speed up or trim a slow test suite.</span></li>
+<li><a href="https://github.com/emrebayramc/tars/blob/main/src/tars/skills/mobile_app_validation.md"><code>mobile_app_validation</code></a><span>Check a mobile app's screens on a real device or emulator.</span></li>
+</ul>
+<h3>Finding out what happened</h3>
+<ul class="skills">
+<li><a href="https://github.com/emrebayramc/tars/blob/main/src/tars/skills/evidence_driven_investigation.md"><code>evidence_driven_investigation</code></a><span>Trace a failure using logs and data from the running system, not code alone.</span></li>
+<li><a href="https://github.com/emrebayramc/tars/blob/main/src/tars/skills/structured_artifact_inspection.md"><code>structured_artifact_inspection</code></a><span>Pull answers out of large JSON and data files without reading all of it.</span></li>
+<li><a href="https://github.com/emrebayramc/tars/blob/main/src/tars/skills/external_tool_access.md"><code>external_tool_access</code></a><span>Get data from other services through an API, MCP, a command-line tool or a browser.</span></li>
+<li><a href="https://github.com/emrebayramc/tars/blob/main/src/tars/skills/slack_read.md"><code>slack_read</code></a><span>Search Slack and read threads.</span></li>
+<li><a href="https://github.com/emrebayramc/tars/blob/main/src/tars/skills/tars_session_debug.md"><code>tars_session_debug</code></a><span>Work out what TARS itself did in an earlier session.</span></li>
+</ul>
+<h3>Documents and media</h3>
+<ul class="skills">
+<li><a href="https://github.com/emrebayramc/tars/blob/main/src/tars/skills/document_delivery.md"><code>document_delivery</code></a><span>Write a document or decision table, with the evidence kept separate.</span></li>
+<li><a href="https://github.com/emrebayramc/tars/blob/main/src/tars/skills/brand_marketing.md"><code>brand_marketing</code></a><span>Plan and make logos, brand kits and ads.</span></li>
+<li><a href="https://github.com/emrebayramc/tars/blob/main/src/tars/skills/image_generation.md"><code>image_generation</code></a><span>Generate and adapt images.</span></li>
+<li><a href="https://github.com/emrebayramc/tars/blob/main/src/tars/skills/video_production.md"><code>video_production</code></a><span>Make short videos from screenshots, recordings and narration.</span></li>
+</ul>
+<h3>Longer and parallel work</h3>
+<ul class="skills">
+<li><a href="https://github.com/emrebayramc/tars/blob/main/src/tars/skills/objective_workflow.md"><code>objective_workflow</code></a><span>Keep track of the goal and its steps on complex tasks.</span></li>
+<li><a href="https://github.com/emrebayramc/tars/blob/main/src/tars/skills/isolated_coding_worktrees.md"><code>isolated_coding_worktrees</code></a><span>Give each parallel coding agent its own branch and folder.</span></li>
+<li><a href="https://github.com/emrebayramc/tars/blob/main/src/tars/skills/subagent_profile_configuration.md"><code>subagent_profile_configuration</code></a><span>Set up reusable helper agents for work you delegate often.</span></li>
+<li><a href="https://github.com/emrebayramc/tars/blob/main/src/tars/skills/workspace_artifact_lifecycle.md"><code>workspace_artifact_lifecycle</code></a><span>Reuse generated files between turns and clean up temporary ones.</span></li>
+</ul>
+<h3>Teaching TARS</h3>
+<ul class="skills">
+<li><a href="https://github.com/emrebayramc/tars/blob/main/src/tars/skills/skill_writing.md"><code>skill_writing</code></a><span>Write or repair a skill.</span></li>
+<li><a href="https://github.com/emrebayramc/tars/blob/main/src/tars/skills/skill_improvement_review.md"><code>skill_improvement_review</code></a><span>Turn a correction you made into a skill for the project.</span></li>
+</ul>
+
+<h2>Write your own</h2>
+<p>Put a Markdown file in <code>.tars/skills/</code> in your project, or in <code>~/.tars/skills/</code> to use it in every project. For example, <code>.tars/skills/release_notes.md</code>:</p>
+<pre><code>---
+name: release_notes
+description: Write release notes for a new version of this app.
+---
+
+# Release notes
+
+1. List the pull requests merged since the last tag.
+2. Group them into New, Fixed and Changed.
+3. Write one plain sentence for each. Leave out internal work.</code></pre>
+<p>You can also ask TARS to write the skill for you.</p>
+
+<h2>Get TARS</h2>
+<p>The <a href="https://github.com/emrebayramc/tars/releases/latest">desktop app</a> includes everything except git. On first start it asks for a model provider, your key and a project folder. To run TARS from source or in a terminal, follow the <a href="https://github.com/emrebayramc/tars#quick-start-from-source">quick start</a>.</p>
+<p>The code is on <a href="https://github.com/emrebayramc/tars">GitHub</a> under the MIT license. Report bugs and ask for features in <a href="https://github.com/emrebayramc/tars/issues">issues</a>.</p>
+</div></main>
+<footer><div class="wrap">
+<p><b>Emre Bayram</b>, independent software developer · Ankara, Türkiye<br>
+<a href="mailto:hello@emrebayram.app">hello@emrebayram.app</a> <a href="https://www.linkedin.com/in/emre-bayram-4a169932/">LinkedIn</a></p>
+<p><a href="../support/">Support</a> <a href="../lora/privacy/">Lora privacy</a> <a href="../lora/terms/">Lora terms</a></p>
+<p class="small">© 2026 Emre Bayram</p>
+</div></footer>
+</body>
+</html>
