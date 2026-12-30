@@ -3,92 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>TARS and Lora · AI software products from emrebayram.app</title>
-<meta name="description" content="emrebayram.app builds TARS, an open-source AI coding agent for macOS, Windows and Linux, and Lora, a family organizer with a voice assistant and a subscription plan.">
-<link rel="canonical" href="https://emrebayram.app/">
-<meta property="og:title" content="TARS and Lora · AI software products from emrebayram.app">
-<meta property="og:description" content="emrebayram.app builds TARS, an open-source AI coding agent for macOS, Windows and Linux, and Lora, a family organizer with a voice assistant and a subscription plan.">
-<meta property="og:url" content="https://emrebayram.app/">
-<meta property="og:type" content="website">
-<meta property="og:image" content="https://emrebayram.app/assets/og-tars.png">
-<meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="styles.css">
-<link rel="icon" href="./assets/favicon.png">
-<link rel="apple-touch-icon" href="./assets/apple-touch-icon.png">
+<title>Moved to minushalf.com</title>
+<link rel="canonical" href="https://minushalf.com/">
+<script>location.replace("https://minushalf.com/"+location.search+location.hash)</script>
+<meta http-equiv="refresh" content="0;url=https://minushalf.com/">
 </head>
-<body>
-<header><div class="wrap wide"><a class="logo" href="./">emrebayram.app</a>
-<nav><a href="./tars/">TARS</a><a href="./lora/">Lora</a><a href="./#company">Company</a><a href="./support/">Support</a></nav></div></header>
-<main><div class="wrap wide">
-<section class="hero">
-<p class="kicker"><img class="mark" src="assets/tars-mark.webp" alt="" width="28" height="28"> TARS · Open-source AI coding agent</p>
-<h1>A coding agent that keeps the goal, the evidence and your approvals on record.</h1>
-<p class="lede">TARS works in your own repository. It reads the code, edits files, runs commands and opens pull requests, with the AI model you choose. If it is interrupted halfway through, it can pick the work up again after a restart.</p>
-<p class="actions"><a class="button" href="https://github.com/emrebayramc/tars/releases/latest">Download TARS</a> <a class="button ghost" href="https://github.com/emrebayramc/tars">Source on GitHub</a> <a href="tars/">How it works</a></p>
-<ul class="facts"><li><b>macOS, Windows, Linux</b>Desktop builds with the backend included</li><li><b>Your model, your key</b>OpenAI, Azure OpenAI, QwenCloud and more</li><li><b>MIT license</b>The whole codebase is public</li></ul>
-</section>
-
-<section>
-<h2>The engineering behind it</h2>
-<p class="intro">Most of the work in a coding agent is outside the model: remembering what was asked, knowing what already ran, and stopping when it should. TARS has its own runtime for that.</p>
-<figure class="stack">
-<div class="layer"><p class="layer-name">Interfaces</p><div class="cells"><span>Desktop app</span><span>Terminal</span><span>Slack</span><span>HTTP API</span></div></div>
-<div class="layer core"><p class="layer-name">Agent runtime</p><div class="cells"><span><b>Turn loop</b>Model, tools, evidence, repeat</span><span><b>Objective Tree</b>Goals, criteria and limits as typed records</span><span><b>Execution policy</b>Checks each tool call before it runs</span><span><b>Journal</b>Recovers work after a crash or restart</span></div></div>
-<div class="layer split"><div><p class="layer-name">Models</p><div class="cells"><span>OpenAI</span><span>Azure OpenAI</span><span>QwenCloud</span><span>Anthropic*</span><span>Local*</span></div></div>
-<div><p class="layer-name">Tools</p><div class="cells"><span>Files</span><span>Shell</span><span>Git and GitHub</span><span>MCP servers</span><span>Web search</span></div></div></div>
-<figcaption>How TARS is put together. The runtime is Python and FastAPI; clients follow it over HTTP and server-sent events. * Experimental.</figcaption>
-</figure>
-<div class="grid">
-<div><h3>Goals are data, not chat history</h3><p>The Objective Tree stores each goal, its acceptance criteria and your restrictions as typed, versioned records. A long conversation can be compacted without losing what you asked for.</p></div>
-<div><h3>Work survives a restart</h3><p>Turns and tool results are journaled. After a crash, TARS resumes the turns it can and checks any command whose outcome is unknown before running it again.</p></div>
-<div><h3>Tool calls pass a policy check</h3><p>Commands can wait for your approval, and TARS asks before editing files outside the project. Operators can set an allowlist or deny execution entirely.</p></div>
-<div><h3>Models are replaceable</h3><p>Every provider sits behind one interface, so the agent loop stays the same when you switch models. Token use is recorded for each call.</p></div>
-</div>
-<p><a href="tars/">Read the technical overview of TARS →</a></p>
-</section>
-
-<section>
-<h2 id="products">Products and business model</h2>
-<p class="intro">emrebayram.app develops and runs its own software products.</p>
-<div class="products">
-<div class="product">
-<h3><img class="mark" src="assets/tars-mark.webp" alt="" width="32" height="32"> TARS</h3>
-<p>AI coding agent for software developers and teams.</p>
-<dl><dt>Stage</dt><dd>Public since December 2026. Experimental, with frequent releases.</dd><dt>Price</dt><dd>Free and open source. You pay your model provider directly.</dd><dt>Planned</dt><dd>A paid hosted version, with no server or setup of your own. The open-source version stays free.</dd></dl>
-<p><a href="tars/">About TARS →</a></p>
-</div>
-<div class="product">
-<h3><img src="assets/lora-mark.svg" alt="" width="32" height="32"> Lora</h3>
-<p>Family calendar, lists and meal plan with a voice assistant, for Android and iPhone.</p>
-<dl><dt>Stage</dt><dd>Private testing. Google Play and App Store release to follow.</dd><dt>Price</dt><dd>Free plan, or Lora Family by subscription at $4.99 a month or $39.99 a year from launch.</dd></dl>
-<p><a href="lora/">About Lora →</a></p>
-</div>
-</div>
-</section>
-
-<section>
-<h2 id="roadmap">Roadmap</h2>
-<ul class="roadmap">
-<li><b>TARS</b><span>Publish which features each model provider supports, and test Anthropic models live in CI.</span></li>
-<li><b>TARS</b><span>Benchmark local models on latency, tool-call accuracy and cost, then recommend the ones that finish real coding tasks.</span></li>
-<li><b>TARS</b><span>Let contributors add a model provider without touching the agent loop.</span></li>
-<li><b>TARS</b><span>Offer a paid hosted version alongside the open-source one.</span></li>
-<li><b>Lora</b><span>Release on Google Play and the App Store, and start subscriptions.</span></li>
-</ul>
-<p class="meta">Details for TARS are in the <a href="https://github.com/emrebayramc/tars/blob/main/docs/ROADMAP.md">public roadmap</a>.</p>
-</section>
-
-<section>
-<h2 id="company">Company</h2>
-<div class="bio" id="about"><img src="assets/emre.webp" width="160" height="160" alt="Emre Bayram"><div><h3>Emre Bayram, founder</h3><p>Emre designs, builds and runs both products from Ankara, Türkiye. He has written software since 2004, starting with defense systems at Aselsan and Havelsan, where he led a team of ten on mission-planning software. He was a tech lead at Facebook in London from 2017 to 2020, on Ads and Audience Network, then a Distinguished Engineer in the Toptal network and Head of Engineering Europe at Trust Lab. He is also CTO and AI architect at AppNava.</p>
-<p>Contact: <a href="mailto:hello@emrebayram.app">hello@emrebayram.app</a></p></div></div>
-</section>
-</div></main>
-<footer><div class="wrap wide">
-<p><b>emrebayram.app</b> · Software products by Emre Bayram · Ankara, Türkiye<br>
-<a href="mailto:hello@emrebayram.app">hello@emrebayram.app</a> <a href="https://github.com/emrebayramc/tars">GitHub</a> <a href="https://www.linkedin.com/in/emre-bayram-4a169932/">LinkedIn</a></p>
-<p><a href="./support/">Support</a> <a href="./lora/privacy/">Lora privacy</a> <a href="./lora/terms/">Lora terms</a></p>
-<p class="small">© 2026 Emre Bayram</p>
-</div></footer>
-</body>
+<body><p>This page has moved to <a href="https://minushalf.com/">https://minushalf.com/</a></p></body>
 </html>

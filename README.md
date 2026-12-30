@@ -1,5 +1,5 @@
 # emrebayram.app
 
-Static website for apps by Emre Bayram, served by GitHub Pages at https://emrebayram.app.
+Everything here redirects to the same path on https://minushalf.com (source: emrebayramc/minushalf.com).
 
-Edit page bodies in `tools/build.py`, then run `python3 tools/build.py` to regenerate the HTML.
+Keep this site online. Released apps and store listings still open its privacy, terms and account deletion addresses.
