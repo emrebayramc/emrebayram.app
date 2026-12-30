@@ -96,7 +96,7 @@ page("", "TARS and Lora · AI software products from emrebayram.app",
 <div class="product">
 <h3><img class="mark" src="assets/tars-mark.webp" alt="" width="32" height="32"> TARS</h3>
 <p>AI coding agent for software developers and teams.</p>
-<dl><dt>Stage</dt><dd>Public since December 2026. Experimental, with frequent releases.</dd><dt>Price</dt><dd>Free and open source. You pay your model provider directly.</dd></dl>
+<dl><dt>Stage</dt><dd>Public since December 2026. Experimental, with frequent releases.</dd><dt>Price</dt><dd>Free and open source. You pay your model provider directly.</dd><dt>Planned</dt><dd>A paid hosted version, with no server or setup of your own. The open-source version stays free.</dd></dl>
 <p><a href="tars/">About TARS →</a></p>
 </div>
 <div class="product">
@@ -114,6 +114,7 @@ page("", "TARS and Lora · AI software products from emrebayram.app",
 <li><b>TARS</b><span>Publish which features each model provider supports, and test Anthropic models live in CI.</span></li>
 <li><b>TARS</b><span>Benchmark local models on latency, tool-call accuracy and cost, then recommend the ones that finish real coding tasks.</span></li>
 <li><b>TARS</b><span>Let contributors add a model provider without touching the agent loop.</span></li>
+<li><b>TARS</b><span>Offer a paid hosted version alongside the open-source one.</span></li>
 <li><b>Lora</b><span>Release on Google Play and the App Store, and start subscriptions.</span></li>
 </ul>
 <p class="meta">Details for TARS are in the <a href="{DOCS}/ROADMAP.md">public roadmap</a>.</p>
@@ -297,7 +298,8 @@ description: Write release notes for a new version of this app.
 <section>
 <h2>Get TARS</h2>
 <p>The <a href="{GH}/releases/latest">desktop app</a> includes everything except git. On first start it asks for a model provider, your key and a project folder. To run TARS from source or in a terminal, follow the <a href="{GH}#quick-start-from-source">quick start</a>.</p>
-<p>TARS is free under the MIT license. Report bugs and ask for features in <a href="{GH}/issues">issues</a>, and see the <a href="{DOCS}/ROADMAP.md">roadmap</a> for what comes next.</p>
+<p>TARS is free under the MIT license. A paid hosted version is planned for people who would rather not run the backend themselves. To hear when it opens, write to <a href="mailto:hello@emrebayram.app">hello@emrebayram.app</a>.</p>
+<p>Report bugs and ask for features in <a href="{GH}/issues">issues</a>, and see the <a href="{DOCS}/ROADMAP.md">roadmap</a> for what comes next.</p>
 </section>
 """, og_image="og-tars.png", wide=True)
 
