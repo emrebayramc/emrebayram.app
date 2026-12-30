@@ -4,10 +4,11 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 UPDATED = "December 13, 2026"
 DELETE_URL = "https://api.emrebayram.app/account/delete"
 
-def page(path, title, desc, body, og_image=None):
+def page(path, title, desc, body, og_image=None, wide=False):
     depth = len(path.split("/")) if path else 0
     css = "../" * depth + "styles.css"
     home = "../" * depth or "./"
+    wrap = "wrap wide" if wide else "wrap"
     url = f"https://emrebayram.app/{path + '/' if path else ''}"
     og = f'<meta property="og:image" content="https://emrebayram.app/assets/{og_image}">\n<meta name="twitter:card" content="summary_large_image">' if og_image else ''
     html = f"""<!doctype html>
@@ -28,14 +29,14 @@ def page(path, title, desc, body, og_image=None):
 <link rel="apple-touch-icon" href="{home}assets/apple-touch-icon.png">
 </head>
 <body>
-<header><div class="wrap"><a class="logo" href="{home}">Emre Bayram</a>
-<nav><a href="{home}lora/">Lora</a><a href="{home}tars/">TARS</a><a href="{home}#about">About</a><a href="{home}support/">Support</a></nav></div></header>
-<main><div class="wrap">
+<header><div class="{wrap}"><a class="logo" href="{home}">emrebayram.app</a>
+<nav><a href="{home}tars/">TARS</a><a href="{home}lora/">Lora</a><a href="{home}#company">Company</a><a href="{home}support/">Support</a></nav></div></header>
+<main><div class="{wrap}">
 {body.strip()}
 </div></main>
-<footer><div class="wrap">
-<p><b>Emre Bayram</b>, independent software developer · Ankara, Türkiye<br>
-<a href="mailto:hello@emrebayram.app">hello@emrebayram.app</a> <a href="https://www.linkedin.com/in/emre-bayram-4a169932/">LinkedIn</a></p>
+<footer><div class="{wrap}">
+<p><b>emrebayram.app</b> · Software products by Emre Bayram · Ankara, Türkiye<br>
+<a href="mailto:hello@emrebayram.app">hello@emrebayram.app</a> <a href="https://github.com/emrebayramc/tars">GitHub</a> <a href="https://www.linkedin.com/in/emre-bayram-4a169932/">LinkedIn</a></p>
 <p><a href="{home}support/">Support</a> <a href="{home}lora/privacy/">Lora privacy</a> <a href="{home}lora/terms/">Lora terms</a></p>
 <p class="small">© 2026 Emre Bayram</p>
 </div></footer>
@@ -54,44 +55,76 @@ def shots(prefix):
     figs = "".join(f'<figure><img src="{prefix}assets/screens/{n}.webp" width="300" height="640" loading="lazy" alt="{a}"><figcaption>{a.split(":")[0].split(" with")[0]}</figcaption></figure>' for n, a in items)
     return f'<div class="shots">{figs}</div>'
 
-page("", "Emre Bayram · Small apps for everyday life",
- "Emre Bayram is an independent developer in Ankara, Türkiye. He builds Lora, a family organizer you can talk to, and TARS, an open-source coding agent.", f"""
-<p class="kicker">Independent developer · Ankara, Türkiye</p>
-<h1>I make small apps for the everyday stuff: school runs, groceries, what's for dinner.</h1>
-<p class="lede">I'm Emre Bayram. After 20 years of building software for other companies, I'm building my own apps, starting with one for my family.</p>
+GH = "https://github.com/emrebayramc/tars"
+DOCS = GH + "/blob/main/docs"
 
-<section class="feature">
-<div class="feature-text">
-<h2><img src="assets/lora-mark.svg" alt="" width="40" height="40"> Lora</h2>
-<p>Lora is a family organizer you can talk to. It keeps the family calendar, grocery list, meal plan and chat in one place. Say “Hey Lora, add swimming for Deniz every Saturday at 1:40” and Lora shows you the event before it saves it.</p>
-<p class="status"><b>Status, December 2026:</b> in private testing on Android and iPhone. Google Play and App Store release to follow.</p>
-<p><a href="lora/">More about Lora →</a></p>
-</div>
-<img class="feature-shot" src="assets/screens/today.webp" width="300" height="640" alt="Lora's Today screen with the day's plans, open to-dos and tonight's dinner">
+STACK = f"""<figure class="stack">
+<div class="layer"><p class="layer-name">Interfaces</p><div class="cells"><span>Desktop app</span><span>Terminal</span><span>Slack</span><span>HTTP API</span></div></div>
+<div class="layer core"><p class="layer-name">Agent runtime</p><div class="cells"><span><b>Turn loop</b>Model, tools, evidence, repeat</span><span><b>Objective Tree</b>Goals, criteria and limits as typed records</span><span><b>Execution policy</b>Checks each tool call before it runs</span><span><b>Journal</b>Recovers work after a crash or restart</span></div></div>
+<div class="layer split"><div><p class="layer-name">Models</p><div class="cells"><span>OpenAI</span><span>Azure OpenAI</span><span>QwenCloud</span><span>Anthropic*</span><span>Local*</span></div></div>
+<div><p class="layer-name">Tools</p><div class="cells"><span>Files</span><span>Shell</span><span>Git and GitHub</span><span>MCP servers</span><span>Web search</span></div></div></div>
+<figcaption>How TARS is put together. The runtime is Python and FastAPI; clients follow it over HTTP and server-sent events. * Experimental.</figcaption>
+</figure>"""
+
+page("", "TARS and Lora · AI software products from emrebayram.app",
+ "emrebayram.app builds TARS, an open-source AI coding agent for macOS, Windows and Linux, and Lora, a family organizer with a voice assistant and a subscription plan.", f"""
+<section class="hero">
+<p class="kicker"><img class="mark" src="assets/tars-mark.webp" alt="" width="28" height="28"> TARS · Open-source AI coding agent</p>
+<h1>A coding agent that keeps the goal, the evidence and your approvals on record.</h1>
+<p class="lede">TARS works in your own repository. It reads the code, edits files, runs commands and opens pull requests, with the AI model you choose. If it is interrupted halfway through, it can pick the work up again after a restart.</p>
+<p class="actions"><a class="button" href="{GH}/releases/latest">Download TARS</a> <a class="button ghost" href="{GH}">Source on GitHub</a> <a href="tars/">How it works</a></p>
+<ul class="facts"><li><b>macOS, Windows, Linux</b>Desktop builds with the backend included</li><li><b>Your model, your key</b>OpenAI, Azure OpenAI, QwenCloud and more</li><li><b>MIT license</b>The whole codebase is public</li></ul>
 </section>
 
-<section class="feature solo">
-<div class="feature-text">
-<h2><img class="mark" src="assets/tars-mark.webp" alt="" width="40" height="40"> TARS</h2>
-<p>TARS is an open-source coding agent. Give it a task in your project and it reads the code, edits files, runs commands and opens pull requests. You can use it from a desktop app, a terminal or Slack, with the AI model you choose. It comes with skills for jobs like reviewing a pull request or resolving a merge conflict, and you can write your own.</p>
-<p class="status"><b>Status, December 2026:</b> experimental, with releases for macOS, Windows and Linux. Free, under the MIT license.</p>
-<p class="links"><a href="tars/">More about TARS →</a> <a href="https://github.com/emrebayramc/tars">TARS on GitHub →</a></p>
+<section>
+<h2>The engineering behind it</h2>
+<p class="intro">Most of the work in a coding agent is outside the model: remembering what was asked, knowing what already ran, and stopping when it should. TARS has its own runtime for that.</p>
+{STACK}
+<div class="grid">
+<div><h3>Goals are data, not chat history</h3><p>The Objective Tree stores each goal, its acceptance criteria and your restrictions as typed, versioned records. A long conversation can be compacted without losing what you asked for.</p></div>
+<div><h3>Work survives a restart</h3><p>Turns and tool results are journaled. After a crash, TARS resumes the turns it can and checks any command whose outcome is unknown before running it again.</p></div>
+<div><h3>Tool calls pass a policy check</h3><p>Commands can wait for your approval, and TARS asks before editing files outside the project. Operators can set an allowlist or deny execution entirely.</p></div>
+<div><h3>Models are replaceable</h3><p>Every provider sits behind one interface, so the agent loop stays the same when you switch models. Token use is recorded for each call.</p></div>
+</div>
+<p><a href="tars/">Read the technical overview of TARS →</a></p>
+</section>
+
+<section>
+<h2 id="products">Products and business model</h2>
+<p class="intro">emrebayram.app develops and runs its own software products.</p>
+<div class="products">
+<div class="product">
+<h3><img class="mark" src="assets/tars-mark.webp" alt="" width="32" height="32"> TARS</h3>
+<p>AI coding agent for software developers and teams.</p>
+<dl><dt>Stage</dt><dd>Public since December 2026. Experimental, with frequent releases.</dd><dt>Price</dt><dd>Free and open source. You pay your model provider directly.</dd></dl>
+<p><a href="tars/">About TARS →</a></p>
+</div>
+<div class="product">
+<h3><img src="assets/lora-mark.svg" alt="" width="32" height="32"> Lora</h3>
+<p>Family calendar, lists and meal plan with a voice assistant, for Android and iPhone.</p>
+<dl><dt>Stage</dt><dd>Private testing. Google Play and App Store release to follow.</dd><dt>Price</dt><dd>Free plan, or Lora Family by subscription at $4.99 a month or $39.99 a year from launch.</dd></dl>
+<p><a href="lora/">About Lora →</a></p>
+</div>
 </div>
 </section>
 
-<h2 id="about">About</h2>
-<div class="bio"><img src="assets/emre.webp" width="160" height="160" alt="Emre Bayram"><p>I've written software since 2004. I started on defense systems at Aselsan and Havelsan, where I led a team of ten on mission-planning software. From 2017 to 2020 I was a tech lead at Facebook in London, working on Ads and Audience Network. Then I spent several years as a Distinguished Engineer as part of Toptal Network, helping startups as a staff engineer, tech lead and CTO, and was Head of Engineering Europe at Trust Lab. Today I'm CTO and AI architect at AppNava.</p></div>
-<p>I build Lora myself: I design it, write the code, run the servers and answer the support email.</p>
-<p>How I build Lora:</p>
-<ul class="plain">
-<li>No ads, and no selling data.</li>
-<li>The assistant asks before it changes anything.</li>
-<li>If a feature isn't ready, it doesn't ship.</li>
+<section>
+<h2 id="roadmap">Roadmap</h2>
+<ul class="roadmap">
+<li><b>TARS</b><span>Publish which features each model provider supports, and test Anthropic models live in CI.</span></li>
+<li><b>TARS</b><span>Benchmark local models on latency, tool-call accuracy and cost, then recommend the ones that finish real coding tasks.</span></li>
+<li><b>TARS</b><span>Let contributors add a model provider without touching the agent loop.</span></li>
+<li><b>Lora</b><span>Release on Google Play and the App Store, and start subscriptions.</span></li>
 </ul>
+<p class="meta">Details for TARS are in the <a href="{DOCS}/ROADMAP.md">public roadmap</a>.</p>
+</section>
 
-<h2>Contact</h2>
-<p>Write to <a href="mailto:hello@emrebayram.app">hello@emrebayram.app</a>. I read every email.</p>
-""")
+<section>
+<h2 id="company">Company</h2>
+<div class="bio" id="about"><img src="assets/emre.webp" width="160" height="160" alt="Emre Bayram"><div><h3>Emre Bayram, founder</h3><p>Emre designs, builds and runs both products from Ankara, Türkiye. He has written software since 2004, starting with defense systems at Aselsan and Havelsan, where he led a team of ten on mission-planning software. He was a tech lead at Facebook in London from 2017 to 2020, on Ads and Audience Network, then a Distinguished Engineer in the Toptal network and Head of Engineering Europe at Trust Lab. He is also CTO and AI architect at AppNava.</p>
+<p>Contact: <a href="mailto:hello@emrebayram.app">hello@emrebayram.app</a></p></div></div>
+</section>
+""", og_image="og-tars.png", wide=True)
 
 page("lora", "Lora · Family organizer you can talk to",
  "Lora keeps your family's calendar, lists, meals and chat in one place, with a voice assistant that asks before it saves.", f"""
@@ -138,7 +171,6 @@ page("lora", "Lora · Family organizer you can talk to",
 <p>See <a href="../support/">support</a> or write to <a href="mailto:support@emrebayram.app">support@emrebayram.app</a>.</p>
 """, og_image="og-lora.png")
 
-GH = "https://github.com/emrebayramc/tars"
 SKILLS = [
  ("Code and pull requests", [
   ("github_pr_creation", "Open a GitHub pull request."),
@@ -180,28 +212,73 @@ def skills():
         f'<li><a href="{GH}/blob/main/src/tars/skills/{n}.md"><code>{n}</code></a><span>{d}</span></li>' for n, d in items) + "\n</ul>"
         for group, items in SKILLS)
 
-page("tars", "TARS · Open-source coding agent",
- "TARS is an open-source coding agent for the desktop, terminal and Slack. It works with the AI model you choose and learns your workflows through skills.", f"""
-<p class="kicker"><img class="mark" src="../assets/tars-mark.webp" alt="" width="28" height="28"> TARS · by Emre Bayram</p>
-<h1>An open-source coding agent that works in your own project.</h1>
+page("tars", "TARS · Open-source AI coding agent",
+ "TARS is an open-source AI coding agent with durable goals, crash recovery and execution policy. Desktop app, terminal and Slack, with the model you choose.", f"""
+<section class="hero">
+<p class="kicker"><img class="mark" src="../assets/tars-mark.webp" alt="" width="28" height="28"> TARS</p>
+<h1>An open-source coding agent with a runtime built for long tasks.</h1>
 <p class="lede">Give TARS a task and it reads the code, edits files, runs commands and opens pull requests. You choose the AI model, and you can teach it how your team works.</p>
-<p class="status"><b>Status, December 2026:</b> experimental and maintained on a best-effort basis. Expect rough edges and breaking changes.</p>
-<p class="actions"><a class="button" href="{GH}">View on GitHub</a> <a href="{GH}/releases/latest">Download the desktop app</a></p>
+<p class="actions"><a class="button" href="{GH}/releases/latest">Download the desktop app</a> <a class="button ghost" href="{GH}">Source on GitHub</a> <a href="{DOCS}/ARCHITECTURE.md">Architecture document</a></p>
+<p class="status"><b>Status, December 2026:</b> public and experimental, with frequent releases for macOS (Apple Silicon), Windows and Linux. Expect rough edges and breaking changes.</p>
+</section>
 
-<h2>What it does</h2>
-<dl class="specs">
-<dt>Code</dt><dd>Searches and edits files, runs shell commands, and works with git and GitHub pull requests.</dd>
-<dt>Where</dt><dd>A desktop app for macOS (Apple Silicon), Windows and Linux, a terminal client, and a Slack bot.</dd>
-<dt>Models</dt><dd>OpenAI and compatible services, Azure OpenAI and QwenCloud. Anthropic and local models, through Ollama, LM Studio or vLLM, are experimental. You bring your own API key.</dd>
-<dt>Modes</dt><dd>Let TARS decide, have it do the work, or keep it to planning or investigating, where it is told not to edit anything.</dd>
-<dt>Tools</dt><dd>Connects to other services through MCP servers. Web search is optional.</dd>
-<dt>Telemetry</dt><dd>Off, unless you turn it on.</dd>
+<section>
+<h2 id="architecture">Architecture</h2>
+<p class="intro">One backend owns sessions, model calls and state. The apps are clients of it, so a dropped connection doesn't end a turn: the app reconnects and follows the same one.</p>
+{STACK}
+<dl class="specs tech">
+<dt>Turn loop</dt><dd>Each step refreshes the goal, calls the model, runs the tools it asks for and feeds the results back. There is no fixed step or time limit on a turn, and no second model hidden behind the one you see.</dd>
+<dt>Objective Tree</dt><dd>Goals, steps, acceptance criteria and your restrictions are strict typed records. Every change is validated and committed against an expected revision, so a stale write can't overwrite a newer goal. <a href="{DOCS}/objective-planning-and-completion.md">Planning and completion</a></dd>
+<dt>Recovery</dt><dd>Turn status and tool results go to a journal. On startup TARS reconciles unfinished turns and resumes the ones it can. A command that was running when the server stopped is marked “outcome unknown” and checked before it is repeated. <a href="{DOCS}/session_state_internals.md">Session state</a></dd>
+<dt>Context</dt><dd>Editing a file invalidates earlier reads of it, so the model doesn't work from an old copy. Long sessions are compacted, while the goal and its limits stay in the Objective Tree.</dd>
+<dt>Remote execution</dt><dd>The backend can run on another computer while tools run on yours. Each call is leased to one executor, which stops two clients from doing the same work twice. <a href="{DOCS}/remote-executor-contract.md">Executor contract</a></dd>
+<dt>Subagents</dt><dd>Delegated work is named and visible. Coding subagents get their own Git worktree and branch, so parallel changes don't collide.</dd>
+<dt>Usage data</dt><dd>Tokens are recorded for each model call, and cost when you set your provider's rates. Telemetry is off; OpenTelemetry export is there if you turn it on.</dd>
 </dl>
+</section>
 
+<section>
+<h2 id="models">Models</h2>
+<p class="intro">TARS has no default model and adds no markup. You bring a key, and every provider goes through the same interface.</p>
+<div class="table"><table>
+<thead><tr><th>Provider</th><th>Support</th><th>Notes</th></tr></thead>
+<tbody>
+<tr><td>OpenAI and compatible services</td><td>Supported</td><td>Any endpoint that speaks the same API</td></tr>
+<tr><td>Azure OpenAI</td><td>Supported</td><td>API key or Microsoft Entra ID</td></tr>
+<tr><td>QwenCloud</td><td>Supported</td><td>Responses endpoint</td></tr>
+<tr><td>Anthropic</td><td>Experimental</td><td>Tested against recorded API events so far</td></tr>
+<tr><td>Local models</td><td>Experimental</td><td>Ollama, LM Studio or vLLM; larger models work better</td></tr>
+</tbody></table></div>
+</section>
+
+<section>
+<h2 id="security">Permissions and security</h2>
+<ul class="plain">
+<li>The model marks commands that need your consent. Those wait until you approve that exact call.</li>
+<li>TARS asks before it changes files outside the open project.</li>
+<li>An operator can restrict commands to an allowlist, require approval for each one, or deny them all. The policy is fixed when the server starts, and a workspace can't change it.</li>
+<li>Without an access key, the backend answers only requests made to your own machine, and it refuses requests from other websites.</li>
+</ul>
+<p>These are permission checks, not an operating-system sandbox: TARS runs commands as your user. The details are in <a href="{DOCS}/execution_permissions.md">execution permissions</a>, and vulnerabilities can be <a href="{GH}/blob/main/SECURITY.md">reported privately</a>.</p>
+</section>
+
+<section>
+<h2>Where you use it</h2>
+<dl class="specs tech">
+<dt>Desktop app</dt><dd>Sessions by repository, with changes, files, terminals and tasks beside the conversation. The backend is included.</dd>
+<dt>Terminal</dt><dd>The same agent from a shell, including one-shot runs for scripts.</dd>
+<dt>Slack</dt><dd>Each thread is a lasting TARS session on a repository, with approval buttons in the thread.</dd>
+<dt>MCP</dt><dd>Connect other services through MCP servers. The desktop app asks before it runs a repository's servers for the first time.</dd>
+</dl>
+</section>
+
+<section>
 <h2 id="skills">Skills</h2>
-<p>A skill is a short text file with instructions for one kind of job. TARS sees a one-line description of each skill and opens the full instructions only when a task calls for them. These are built in:</p>
+<p class="intro">A skill is a short text file with instructions for one kind of job. TARS sees a one-line description of each and opens the full text only when a task calls for it, which keeps the model's context small. {sum(len(items) for _, items in SKILLS)} are built in:</p>
 {skills()}
+</section>
 
+<section>
 <h2>Write your own</h2>
 <p>Put a Markdown file in <code>.tars/skills/</code> in your project, or in <code>~/.tars/skills/</code> to use it in every project. For example, <code>.tars/skills/release_notes.md</code>:</p>
 <pre><code>---
@@ -215,22 +292,27 @@ description: Write release notes for a new version of this app.
 2. Group them into New, Fixed and Changed.
 3. Write one plain sentence for each. Leave out internal work.</code></pre>
 <p>You can also ask TARS to write the skill for you.</p>
+</section>
 
+<section>
 <h2>Get TARS</h2>
 <p>The <a href="{GH}/releases/latest">desktop app</a> includes everything except git. On first start it asks for a model provider, your key and a project folder. To run TARS from source or in a terminal, follow the <a href="{GH}#quick-start-from-source">quick start</a>.</p>
-<p>The code is on <a href="{GH}">GitHub</a> under the MIT license. Report bugs and ask for features in <a href="{GH}/issues">issues</a>.</p>
-""")
+<p>TARS is free under the MIT license. Report bugs and ask for features in <a href="{GH}/issues">issues</a>, and see the <a href="{DOCS}/ROADMAP.md">roadmap</a> for what comes next.</p>
+</section>
+""", og_image="og-tars.png", wide=True)
 
-page("support", "Support · Emre Bayram",
- "Help and contact for apps by Emre Bayram.", f"""
+page("support", "Support · emrebayram.app",
+ "Help and contact for TARS, Lora and other apps from emrebayram.app.", f"""
 <h1>Support</h1>
-<p class="lede">Need help with one of my apps? Write to <a href="mailto:support@emrebayram.app">support@emrebayram.app</a> and I'll get back to you, usually within two business days. Please tell me which app you're using and on which device.</p>
+<p class="lede">Need help with an app? Write to <a href="mailto:support@emrebayram.app">support@emrebayram.app</a>. You'll usually get a reply within two business days. Please say which app you're using and on which device.</p>
 <h2>Contact</h2>
 <ul>
 <li><b>Help with an app:</b> <a href="mailto:support@emrebayram.app">support@emrebayram.app</a></li>
 <li><b>Privacy and data requests:</b> <a href="mailto:privacy@emrebayram.app">privacy@emrebayram.app</a></li>
 <li><b>Everything else:</b> <a href="mailto:hello@emrebayram.app">hello@emrebayram.app</a></li>
 </ul>
+<h2>TARS</h2>
+<p>Report bugs and ask for features in <a href="{GH}/issues">GitHub issues</a>. Report security problems <a href="{GH}/blob/main/SECURITY.md">privately</a>.</p>
 <h2>Lora</h2>
 <p><a href="../lora/">About Lora</a> · <a href="../lora/privacy/">Privacy policy</a> · <a href="../lora/terms/">Terms</a></p>
 <h3>How do I wake the voice assistant?</h3>
